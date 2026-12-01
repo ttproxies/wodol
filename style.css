@@ -1,11 +1,11 @@
 :root {
-    --COLOR-PRIMARY: #DEDDD5;
-    --COLOR-SECONDARY-LIGHT: #D3D1C3;
-    --COLOR-SECONDARY: #C7C5B7;
-    --COLOR-TERTIARY-LIGHT: #B8B5A9;
-    --COLOR-TERTIARY: #99978C;
-    --COLOR-ACCENT-PRIMARY: #89A8B2;
-    --COLOR-ACCENT-SECONDARY: #B3C8CF;
+    --COLOR-PRIMARY: #deddd5;
+    --COLOR-SECONDARY-LIGHT: #d3d1c3;
+    --COLOR-SECONDARY: #c7c5b7;
+    --COLOR-TERTIARY-LIGHT: #b8b5a9;
+    --COLOR-TERTIARY: #99978c;
+    --COLOR-ACCENT-PRIMARY: #89a8b2;
+    --COLOR-ACCENT-SECONDARY: #b3c8cf;
 
     --COLOR-TEXT: #414e53;
     --COLOR-TEXT-LIGHT: var(--COLOR-PRIMARY);
@@ -35,12 +35,17 @@ body {
     align-content: center;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     font-family: var(--FONT-HEADING);
 }
 
 .font-heading {
-    font-family: var(--FONT-HEADING)
+    font-family: var(--FONT-HEADING);
 }
 
 .font-body {
@@ -92,19 +97,24 @@ a {
 
 .grid__row {
     display: flex;
+    position: relative;
     flex-flow: row nowrap;
     justify-content: center;
     column-gap: 0.25rem;
     margin-bottom: 0.25rem;
 }
 
-.grid__cell {
-    display: grid;
-    align-content: center;
-
+.cell {
+    position: relative;
     flex: 0 0 75px;
     aspect-ratio: 1 / 1;
-    overflow: hidden;
+}
+
+.cell__inner {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    align-content: center;
 
     background-color: var(--COLOR-SECONDARY-LIGHT);
     font-size: 3rem;
@@ -114,10 +124,19 @@ a {
     user-select: none;
 }
 
-.grid__cell--filled {
+.cell--filled {
+    position: absolute;
+    z-index: 2;
     background-color: var(--COLOR-SECONDARY);
 }
 
-.grid__cell--selected {
-    border: 4px solid var(--COLOR-TERTIARY);
+.cell--bounce {
+    animation: gridCellBounce 0.25s ease-in-out;
+}
+
+@keyframes gridCellBounce {
+    from { bottom: 0;}
+    50% { bottom: 5px; }
+    75% { bottom: -1.5px; }
+    to { bottom: 0; }
 }

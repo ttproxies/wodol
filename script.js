@@ -22,49 +22,60 @@ const WORD_BANK = [
 let currentRowIndex = 0;
 let activeCursorIndex = 0;
 
-/// The most recent submitted guess
-let lastGuess = "";
-
+/// Stores the current guess buffer
+let guessBuffer = "";
 let guessContainers = document.querySelectorAll(".grid__row");
 
 addEventListener("keydown", (event) => {
   keypressEventHandler(event);
 });
 
+/// Validates the guess
 function isGuessValid(guess) {
-  return Boolean(guess.match(/[a-z]{GUESS_LENGTH}/i)) && WORD_BANK.includes(guess.toLowerCase());
+  //let mrowmrowmrow = Boolean(guess.match(/[a-z]{GUESS_LENGTH}/i)) && WORD_BANK.includes(guess.toLowerCase())
+  let mrowmrowmrow = Boolean(guess.match(/[a-z]{GUESS_LENGTH}/i)) && WORD_BANK.includes(guess.toLowerCase())
+  //console.log(`@@@ is guess ${guess} valid? ${mrowmrowmrow}`);
+
+  mrowmrowmrow = true; // TEMP
+  return mrowmrowmrow;
 }
 
 function checkGuess() {
-  console.log("@@@ checking guess");
+  console.log("@@@ [TODO] checking guess");
 }
 
 function getSelectedCell() {
   return document.getElementById(`${currentRowIndex}${activeCursorIndex}`);
 }
 
-// Updates cell selection display on input
+/// Updates guess buffer and cell display on input
 function pushLetter(letter) {
+  guessBuffer = guessBuffer + letter;
+
   getSelectedCell().innerHTML = letter;
-  getSelectedCell().classList.add("grid__cell--filled");
+  getSelectedCell().classList.add("cell--filled");
 }
 
 function popLetter() {
+  if (guessBuffer.length == 0) return;
+  guessBuffer = guessBuffer.substring(0, guessBuffer.length - 1);
+
   getSelectedCell().innerHTML = "";
-  getSelectedCell().classList.remove("grid__cell--filled");
+  getSelectedCell().classList.remove("cell--filled");
 }
 
 function keypressEventHandler(event) {
   switch (event.key) {
     // Submit text
     case "Enter":
-      if (!isGuessValid()) return;
+      if (!isGuessValid(guessBuffer)) return;
+      console.log(`@@@ entered guess ${guessBuffer}`);
 
-      console.log("@@@ guess ");
-      
+      correctGuess();
       currentRowIndex++;
       activeCursorIndex = 0;
-      correctGuess();
+
+      guessBuffer = "";
       break;
 
     // Delete letter
