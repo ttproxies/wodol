@@ -28,6 +28,7 @@ let guessContainers = document.querySelectorAll(".grid__row");
 
 addEventListener("keydown", (event) => {
   keypressEventHandler(event);
+  console.log(`@@@ [event listener] guessBuffer = ${guessBuffer}`);
 });
 
 /// Validates the guess
@@ -64,6 +65,17 @@ function popLetter() {
   getSelectedCell().classList.remove("cell--filled");
 }
 
+function playLetterBounce() {
+  const bounceLetter = getSelectedCell();
+  
+  bounceLetter.classList.add("cell--bounce");
+
+  bounceLetter.addEventListener("animationend", () => {
+    bounceLetter.classList.remove("cell--bounce");
+    console.log("@@@ removed cell animation");
+  })
+}
+
 function keypressEventHandler(event) {
   switch (event.key) {
     // Submit text
@@ -89,6 +101,7 @@ function keypressEventHandler(event) {
       if (event.key.match(VALID_LETTERS_INPUT_KEYS) && event.key.length === 1) {
         if (activeCursorIndex < GUESS_LENGTH) {
           pushLetter(event.key.toLowerCase());
+          playLetterBounce();
           activeCursorIndex++; // Cursor can be after last letter
         }
       }
