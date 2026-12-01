@@ -28,17 +28,11 @@ let guessContainers = document.querySelectorAll(".grid__row");
 
 addEventListener("keydown", (event) => {
   keypressEventHandler(event);
-  console.log(`@@@ [event listener] guessBuffer = ${guessBuffer}`);
 });
 
 /// Validates the guess
 function isGuessValid(guess) {
-  //let mrowmrowmrow = Boolean(guess.match(/[a-z]{GUESS_LENGTH}/i)) && WORD_BANK.includes(guess.toLowerCase())
-  let mrowmrowmrow = Boolean(guess.match(/[a-z]{GUESS_LENGTH}/i)) && WORD_BANK.includes(guess.toLowerCase())
-  //console.log(`@@@ is guess ${guess} valid? ${mrowmrowmrow}`);
-
-  mrowmrowmrow = true; // TEMP
-  return mrowmrowmrow;
+  return WORD_BANK.includes(guess.toLowerCase());
 }
 
 function checkGuess() {
@@ -74,7 +68,6 @@ function playLetterType(letter) {
 
   letter.addEventListener("animationend", () => {
     letter.classList.remove("cell--type");
-    console.log("@@@ removed cell animation");
   })
 }
 
@@ -84,7 +77,6 @@ function playLetterDelete(letter) {
 
   letter.addEventListener("animationend", () => {
     letter.classList.remove("cell--delete");
-    console.log("@@@ removed cell animation");
   })
 }
 

@@ -157,3 +157,10 @@ a {
     66% { margin-block-start: 20px; }
     to { margin-inline-start: 0; }
 }
+
+@keyframes titleBounceDot {
+    from { margin-bottom: 0; }
+    40% { margin-bottom: 40px; }
+    70% { margin-bottom: -10px; }
+    to { margin-bottom: 0; }
+}
