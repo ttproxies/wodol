@@ -45,6 +45,9 @@ function checkGuess() {
   console.log("@@@ [TODO] checking guess");
 }
 
+/// TODO: Flips the letters
+function correctGuess() {}
+
 function getSelectedCell() {
   return document.getElementById(`${currentRowIndex}${activeCursorIndex}`);
 }
@@ -61,17 +64,26 @@ function popLetter() {
   if (guessBuffer.length == 0) return;
   guessBuffer = guessBuffer.substring(0, guessBuffer.length - 1);
 
-  getSelectedCell().innerHTML = "";
   getSelectedCell().classList.remove("cell--filled");
+  getSelectedCell().innerHTML = "";
 }
 
-function playLetterBounce() {
-  const bounceLetter = getSelectedCell();
-  
-  bounceLetter.classList.add("cell--bounce");
+function playLetterType(letter) {
+  letter.classList.remove("cell--delete");
+  letter.classList.add("cell--type");
 
-  bounceLetter.addEventListener("animationend", () => {
-    bounceLetter.classList.remove("cell--bounce");
+  letter.addEventListener("animationend", () => {
+    letter.classList.remove("cell--type");
+    console.log("@@@ removed cell animation");
+  })
+}
+
+function playLetterDelete(letter) {
+  letter.classList.remove("cell--type");
+  letter.classList.add("cell--delete");
+
+  letter.addEventListener("animationend", () => {
+    letter.classList.remove("cell--delete");
     console.log("@@@ removed cell animation");
   })
 }
@@ -94,6 +106,7 @@ function keypressEventHandler(event) {
     case "Backspace":
       if (activeCursorIndex > 0) activeCursorIndex--;
       popLetter();
+      playLetterDelete(getSelectedCell())
       break;
 
     // Add letter
@@ -101,7 +114,7 @@ function keypressEventHandler(event) {
       if (event.key.match(VALID_LETTERS_INPUT_KEYS) && event.key.length === 1) {
         if (activeCursorIndex < GUESS_LENGTH) {
           pushLetter(event.key.toLowerCase());
-          playLetterBounce();
+          playLetterType(getSelectedCell());
           activeCursorIndex++; // Cursor can be after last letter
         }
       }

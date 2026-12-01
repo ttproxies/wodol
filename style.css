@@ -130,13 +130,30 @@ a {
     background-color: var(--COLOR-SECONDARY);
 }
 
-.cell--bounce {
-    animation: gridCellBounce 0.2s ease-in-out;
+.cell--type {
+    animation: gridCellBounce 0.2s ease-in;
+}
+
+.cell--delete {
+    animation: gridCellFall 0.1s ease-in-out;
 }
 
 @keyframes gridCellBounce {
     from { bottom: 0;}
-    30% { bottom: 10px; }
-    75% { bottom: -1.5px; }
+    30% { bottom: 12px; }
+    90% { bottom: -1.5px; }
     to { bottom: 0; }
+}
+
+@keyframes gridCellFall {
+    from { scale: 1; }
+    40% { scale: 0.9 }
+    to { scale: 1 }
+}
+
+@keyframes gridShakeRow {
+    from { margin-inline-start: 0; }
+    33% { margin-block-start: -20px; }
+    66% { margin-block-start: 20px; }
+    to { margin-inline-start: 0; }
 }
