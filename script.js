@@ -2,11 +2,28 @@ const MAX_GUESSES = 6;
 const GUESS_LENGTH = 5;
 const VALID_LETTERS_INPUT_KEYS = /[a-z]/i;
 
+const WORD_BANK = [
+  "wodol",
+  "crane",
+  "rogue",
+  "audio",
+  "adieu",
+  "mrowr",
+  "slopp",
+  "woozy",
+  "wordl",
+  "qwert",
+  "dvork",
+  "qwerk",
+  "asdfg",
+  "tower",
+];
+
 let currentRowIndex = 0;
 let activeCursorIndex = 0;
 
 /// The most recent submitted guess
-let lastGuess = '';
+let lastGuess = "";
 
 let guessContainers = document.querySelectorAll(".grid__row");
 
@@ -15,7 +32,7 @@ addEventListener("keydown", (event) => {
 });
 
 function isGuessValid(guess) {
-  return Boolean(guess.match(/[a-z]{GUESS_LENGTH}/i));
+  return Boolean(guess.match(/[a-z]{GUESS_LENGTH}/i)) && WORD_BANK.includes(guess.toLowerCase());
 }
 
 function checkGuess() {
@@ -33,7 +50,7 @@ function pushLetter(letter) {
 }
 
 function popLetter() {
-  getSelectedCell().innerHTML = '';
+  getSelectedCell().innerHTML = "";
   getSelectedCell().classList.remove("grid__cell--filled");
 }
 
@@ -42,6 +59,9 @@ function keypressEventHandler(event) {
     // Submit text
     case "Enter":
       if (!isGuessValid()) return;
+
+      console.log("@@@ guess ");
+      
       currentRowIndex++;
       activeCursorIndex = 0;
       correctGuess();
@@ -56,9 +76,10 @@ function keypressEventHandler(event) {
     // Add letter
     default:
       if (event.key.match(VALID_LETTERS_INPUT_KEYS) && event.key.length === 1) {
-        pushLetter(event.key);
-
-        if (activeCursorIndex < GUESS_LENGTH) activeCursorIndex++; // Cursor can be after last letter
-    }
+        if (activeCursorIndex < GUESS_LENGTH) {
+          pushLetter(event.key.toLowerCase());
+          activeCursorIndex++; // Cursor can be after last letter
+        }
+      }
   }
 }
