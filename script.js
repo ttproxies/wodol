@@ -90,6 +90,13 @@ function playTitleDotBounce() {
   });
 }
 
+function playElementAnimation(animationClass, element) {
+  element.classList.add(animationClass);
+  element.addEventListener("animationend", () => {
+    element.classList.remove("animation");
+  });
+}
+
 function keypressEventHandler(event) {
   switch (event.key) {
     // Submit text
