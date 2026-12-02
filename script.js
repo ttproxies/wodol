@@ -68,7 +68,7 @@ function playLetterType(letter) {
 
   letter.addEventListener("animationend", () => {
     letter.classList.remove("cell--type");
-  })
+  });
 }
 
 function playLetterDelete(letter) {
@@ -77,7 +77,17 @@ function playLetterDelete(letter) {
 
   letter.addEventListener("animationend", () => {
     letter.classList.remove("cell--delete");
-  })
+  });
+}
+
+function playTitleDotBounce() {
+  const dot = document.querySelector(".title-dot__inner");
+
+  dot.classList.add("title-dot__inner--bounce");
+
+  dot.addEventListener("animationend", () => {
+    dot.classList.remove("title-dot__inner--bounce");
+  });
 }
 
 function keypressEventHandler(event) {
@@ -87,6 +97,7 @@ function keypressEventHandler(event) {
       if (!isGuessValid(guessBuffer)) return;
       console.log(`@@@ entered guess ${guessBuffer}`);
 
+      playTitleDotBounce();
       correctGuess();
       currentRowIndex++;
       activeCursorIndex = 0;

@@ -35,15 +35,6 @@ body {
     align-content: center;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    font-family: var(--FONT-HEADING);
-}
-
 .font-heading {
     font-family: var(--FONT-HEADING);
 }
@@ -53,6 +44,15 @@ h6 {
 }
 
 /* -- DESIGN -- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--FONT-HEADING);
+}
 
 a {
     text-decoration: none;
@@ -67,11 +67,18 @@ a {
     user-select: none;
 }
 
-.game-title__dot {
+.title-dot {
     display: inline-block;
+    position: relative;
     margin-inline: 0.5rem;
     color: var(--COLOR-ACCENT-PRIMARY);
     font-size: 5rem;
+}
+
+.title-dot__inner {
+    position: absolute;
+    bottom: 0;
+    transform: translateY(50%);
 }
 
 .credit {
@@ -138,6 +145,10 @@ a {
     animation: gridCellFall 0.1s ease-in-out;
 }
 
+.title-dot__inner--bounce {
+    animation: titleDotBounce 0.2s ease-in-out;
+}
+
 @keyframes gridCellBounce {
     from { bottom: 0;}
     30% { bottom: 12px; }
@@ -158,9 +169,9 @@ a {
     to { margin-inline-start: 0; }
 }
 
-@keyframes titleBounceDot {
-    from { margin-bottom: 0; }
-    40% { margin-bottom: 40px; }
-    70% { margin-bottom: -10px; }
-    to { margin-bottom: 0; }
+@keyframes titleDotBounce {
+    from { bottom: 0; }
+    40% { bottom: 40px; }
+    70% { bottom: -10px; }
+    to { bottom: 0; }
 }
