@@ -60,24 +60,24 @@ a {
 
 .game-title {
     color: var(--COLOR-TEXT);
-    line-height: 85%;
     font-weight: 400;
     font-size: 4rem;
+    margin-inline: auto;
     margin-bottom: 2rem;
     user-select: none;
 }
 
 .title-dot {
-    display: inline-block;
     position: relative;
     margin-inline: 0.5rem;
     color: var(--COLOR-ACCENT-PRIMARY);
     font-size: 5rem;
+    height: 100%
 }
 
 .title-dot__inner {
     position: absolute;
-    bottom: 0;
+    bottom: 50%;
     transform: translateY(50%);
 }
 
@@ -125,6 +125,7 @@ a {
 
     background-color: var(--COLOR-SECONDARY-LIGHT);
     font-size: 3rem;
+    color: var(--COLOR-TEXT);
     border-radius: 0.75rem;
     padding: 0.7rem;
 
