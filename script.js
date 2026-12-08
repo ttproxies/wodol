@@ -19,6 +19,9 @@ const WORD_BANK = [
   "tower",
 ];
 
+/// (TEMP) The current "secret" word. Will be randomized later.
+const currentWord = WORD_BANK[0];
+
 let currentRowIndex = 0;
 let activeCursorIndex = 0;
 
@@ -37,7 +40,11 @@ function isGuessValid(guess) {
 }
 
 /// TODO: Flips the letters
-function correctGuess() {}
+function correctGuess() {
+  for (let i = 0; i < GUESS_LENGTH; i++) {
+
+  }
+}
 
 function getSelectedCell() {
   return document.getElementById(`${currentRowIndex}${activeCursorIndex}`);
@@ -59,38 +66,10 @@ function popLetter() {
   getSelectedCell().innerHTML = "";
 }
 
-function playLetterType(letter) {
-  letter.classList.remove("cell--delete");
-  letter.classList.add("cell--type");
-
-  letter.addEventListener("animationend", () => {
-    letter.classList.remove("cell--type");
-  });
-}
-
-function playLetterDelete(letter) {
-  letter.classList.remove("cell--type");
-  letter.classList.add("cell--delete");
-
-  letter.addEventListener("animationend", () => {
-    letter.classList.remove("cell--delete");
-  });
-}
-
-function playTitleDotBounce() {
-  const dot = document.querySelector(".title-dot__inner");
-
-  dot.classList.add("title-dot__inner--bounce");
-
-  dot.addEventListener("animationend", () => {
-    dot.classList.remove("title-dot__inner--bounce");
-  });
-}
-
 function playElementAnimation(animationClass, element) {
   element.classList.add(animationClass);
   element.addEventListener("animationend", () => {
-    element.classList.remove("animation");
+    element.classList.remove(animationClass);
   });
 }
 
@@ -101,8 +80,7 @@ function keypressEventHandler(event) {
       if (!isGuessValid(guessBuffer)) return;
       console.log(`@@@ entered guess ${guessBuffer}`);
 
-      //playTitleDotBounce();
-      playElementAnimation("title-dot__inner--bounce", document.querySelector(".title-dot__inner"));
+      playElementAnimation("title-dot--bounce", document.querySelector(".title-dot"));
 
       correctGuess();
       currentRowIndex++;
@@ -118,7 +96,6 @@ function keypressEventHandler(event) {
 
       getSelectedCell().classList.remove("cell--type");
       playElementAnimation("cell--delete", getSelectedCell());
-      //playLetterDelete(getSelectedCell())
 
       break;
 
@@ -130,7 +107,6 @@ function keypressEventHandler(event) {
 
           getSelectedCell().classList.remove("cell--delete");
           playElementAnimation("cell--type", getSelectedCell());
-          //playLetterType(getSelectedCell());
 
           activeCursorIndex++; // Cursor can be after last letter
         }
