@@ -59,26 +59,28 @@ a {
 }
 
 .game-title {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
     color: var(--COLOR-TEXT);
-    font-weight: 400;
-    font-size: 4rem;
+    font-size: 2rem;
     margin-inline: auto;
     margin-bottom: 2rem;
     user-select: none;
 }
 
 .title-dot {
+    display: block;
     position: relative;
     margin-inline: 0.5rem;
     color: var(--COLOR-ACCENT-PRIMARY);
     font-size: 5rem;
-    height: 100%
 }
 
 .title-dot__inner {
     position: absolute;
-    bottom: 50%;
-    transform: translateY(50%);
+    bottom: 0;
+    transform: translateY(-50%);
 }
 
 .credit {

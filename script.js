@@ -26,6 +26,7 @@ let activeCursorIndex = 0;
 let guessBuffer = "";
 let guessContainers = document.querySelectorAll(".grid__row");
 
+// Main
 addEventListener("keydown", (event) => {
   keypressEventHandler(event);
 });
@@ -33,10 +34,6 @@ addEventListener("keydown", (event) => {
 /// Validates the guess
 function isGuessValid(guess) {
   return WORD_BANK.includes(guess.toLowerCase());
-}
-
-function checkGuess() {
-  console.log("@@@ [TODO] checking guess");
 }
 
 /// TODO: Flips the letters
@@ -104,7 +101,9 @@ function keypressEventHandler(event) {
       if (!isGuessValid(guessBuffer)) return;
       console.log(`@@@ entered guess ${guessBuffer}`);
 
-      playTitleDotBounce();
+      //playTitleDotBounce();
+      playElementAnimation("title-dot__inner--bounce", document.querySelector(".title-dot__inner"));
+
       correctGuess();
       currentRowIndex++;
       activeCursorIndex = 0;
@@ -116,7 +115,11 @@ function keypressEventHandler(event) {
     case "Backspace":
       if (activeCursorIndex > 0) activeCursorIndex--;
       popLetter();
-      playLetterDelete(getSelectedCell())
+
+      getSelectedCell().classList.remove("cell--type");
+      playElementAnimation("cell--delete", getSelectedCell());
+      //playLetterDelete(getSelectedCell())
+
       break;
 
     // Add letter
@@ -124,7 +127,11 @@ function keypressEventHandler(event) {
       if (event.key.match(VALID_LETTERS_INPUT_KEYS) && event.key.length === 1) {
         if (activeCursorIndex < GUESS_LENGTH) {
           pushLetter(event.key.toLowerCase());
-          playLetterType(getSelectedCell());
+
+          getSelectedCell().classList.remove("cell--delete");
+          playElementAnimation("cell--type", getSelectedCell());
+          //playLetterType(getSelectedCell());
+
           activeCursorIndex++; // Cursor can be after last letter
         }
       }
