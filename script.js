@@ -17,10 +17,17 @@ const WORD_BANK = [
   "qwerk",
   "asdfg",
   "tower",
+  "ooooo",
 ];
 
+const LETTER_STATE = Object.freeze({
+  CORRECT: "--LETTER-CORRECT",
+  CONTAINS: "--LETTER-CONTAINS",
+  NONE: "--LETTER-NONE",
+});
+
 /// (TEMP) The current "secret" word. Will be randomized later.
-const currentWord = WORD_BANK[0];
+const currentWord = WORD_BANK[5];
 
 let currentRowIndex = 0;
 let activeCursorIndex = 0;
@@ -39,11 +46,32 @@ function isGuessValid(guess) {
   return WORD_BANK.includes(guess.toLowerCase());
 }
 
-/// TODO: Flips the letters
-function correctGuess() {
-  for (let i = 0; i < GUESS_LENGTH; i++) {
+/// Returns an array of 5 letter states for the provided guess based on the current word.
+function correctGuess(guess) {
+  let remainingLetters = Array.from(currentWord);
+  let letterStates = Array(GUESS_LENGTH).fill(LETTER_STATE.NONE);
 
+  for (let i = 0; i < GUESS_LENGTH; i++) {
+    if (!remainingLetters.includes(guess[i])) {
+      letterStates[i] = LETTER_STATE.NONE;
+      continue;
+    } else {
+      if (guess[i] === currentWord[i]) {
+        letterStates[i] = LETTER_STATE.CORRECT;
+      } else if (remainingLetters.includes(guess[i])) {
+        letterStates[i] = LETTER_STATE.CONTAINS;
+      }
+
+      remainingLetters.splice(remainingLetters.indexOf(guess[i]), 1);
+    }
   }
+
+  console.log(letterStates);
+}
+
+/// TODO: Flip the letters
+function flipGuess() {
+  for (let i = 0; i < GUESS_LENGTH; i++) {}
 }
 
 function getSelectedCell() {
@@ -80,9 +108,12 @@ function keypressEventHandler(event) {
       if (!isGuessValid(guessBuffer)) return;
       console.log(`@@@ entered guess ${guessBuffer}`);
 
-      playElementAnimation("title-dot--bounce", document.querySelector(".title-dot"));
+      playElementAnimation(
+        "title-dot--bounce",
+        document.querySelector(".title-dot"),
+      );
 
-      correctGuess();
+      correctGuess(guessBuffer);
       currentRowIndex++;
       activeCursorIndex = 0;
 

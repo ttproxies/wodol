@@ -7,6 +7,10 @@
     --COLOR-ACCENT-PRIMARY: #89a8b2;
     --COLOR-ACCENT-SECONDARY: #b3c8cf;
 
+    --LETTER-CORRECT: green;
+    --LETTER-CONTAINS: yellow;
+    --LETTER-NONE: grey;
+
     --COLOR-TEXT: #414e53;
     --COLOR-TEXT-LIGHT: var(--COLOR-PRIMARY);
 
