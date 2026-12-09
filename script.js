@@ -21,9 +21,9 @@ const WORD_BANK = [
 ];
 
 const LETTER_STATE = Object.freeze({
-  CORRECT: "--LETTER-CORRECT",
-  CONTAINS: "--LETTER-CONTAINS",
-  NONE: "--LETTER-NONE",
+  CORRECT: "cell--correct",
+  CONTAINS: "cell--contains",
+  NONE: "cell--none",
 });
 
 /// (TEMP) The current "secret" word. Will be randomized later.
@@ -66,12 +66,15 @@ function correctGuess(guess) {
     }
   }
 
-  console.log(letterStates);
+  return letterStates;
 }
 
 /// TODO: Flip the letters
-function flipGuess() {
-  for (let i = 0; i < GUESS_LENGTH; i++) {}
+function flipGuess(letterStates) {
+  for (let i = 0; i < GUESS_LENGTH; i++) {
+    const currentCell = document.getElementById(`${currentRowIndex}${i}`);
+    currentCell.classList.toggle(letterStates[i]);
+  }
 }
 
 function getSelectedCell() {
@@ -113,7 +116,9 @@ function keypressEventHandler(event) {
         document.querySelector(".title-dot"),
       );
 
-      correctGuess(guessBuffer);
+      const letterStates = correctGuess(guessBuffer);
+      flipGuess(letterStates);
+      
       currentRowIndex++;
       activeCursorIndex = 0;
 
