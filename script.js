@@ -38,6 +38,7 @@ let guessContainers = document.querySelectorAll(".grid__row");
 
 // Main
 addEventListener("keydown", (event) => {
+  if (currentRowIndex >= MAX_GUESSES) return;
   keypressEventHandler(event);
 });
 
@@ -118,7 +119,7 @@ function keypressEventHandler(event) {
 
       const letterStates = correctGuess(guessBuffer);
       flipGuess(letterStates);
-      
+
       currentRowIndex++;
       activeCursorIndex = 0;
 
