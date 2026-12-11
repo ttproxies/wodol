@@ -105,6 +105,10 @@ function playElementAnimation(animationClass, element) {
   });
 }
 
+function createNotification() {
+  const notificationContainer = document.getElementById('notifs');
+}
+
 function keypressEventHandler(event) {
   switch (event.key) {
     // Submit text

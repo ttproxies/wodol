@@ -8,9 +8,7 @@
     --COLOR-ACCENT-SECONDARY: #b3c8cf;
 
     --LETTER-CORRECT: #89c99d;
-    /*--LETTER-CONTAINS: #c6c989;*/
     --LETTER-CONTAINS: #c6c97d;
-    /*--LETTER-CONTAINS: #f2ee7c;*/
     --LETTER-NONE: var(--COLOR-TERTIARY-LIGHT);
 
     --COLOR-TEXT: #414e53;
@@ -30,6 +28,7 @@ body {
     text-align: center;
     background-color: var(--COLOR-PRIMARY);
     font-family: var(--FONT-BODY);
+    color: var(--COLOR-TEXT)
 }
 
 /* -- UTILITY / HELPER -- */
@@ -39,6 +38,29 @@ body {
     display: grid;
     grid-template-columns: auto;
     align-content: center;
+}
+
+.notifs {
+    display: block;
+    position: fixed;
+    z-index: 9999;
+    
+    width: 300px;
+    transform: translateX(-50%);
+    top: 1rem;
+    left: 50%;
+}
+
+.notif {
+    background-color: var(--COLOR-SECONDARY);
+    box-shadow: 0 0 15px 2px rgba(0, 0, 0, 0.175);
+    
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+
+    border-radius: 0.75rem;
 }
 
 .font-heading {
