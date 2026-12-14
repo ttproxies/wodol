@@ -57,6 +57,7 @@ body {
     
     font-size: 1.2rem;
     font-weight: bold;
+    margin: auto;
     margin-bottom: 1rem;
     padding: 0.5rem;
 
@@ -165,17 +166,11 @@ a {
 
 .cell--correct, .cell--contains, .cell--none { color: var(--COLOR-TEXT); }
 
-.cell--type {
-    animation: gridCellBounce 0.2s ease-in;
-}
-
-.cell--delete {
-    animation: gridCellFall 0.1s ease-in-out;
-}
-
-.title-dot--bounce {
-    animation: titleDotBounce 0.2s ease-in-out;
-}
+.cell--type { animation: gridCellBounce 0.2s ease-in; }
+.cell--delete { animation: gridCellFall 0.1s ease-in-out; }
+.title-dot--bounce { animation: titleDotBounce 0.2s ease-in-out; }
+.notif--appear { animation: notificationPop 0.2s ease-in-out; }
+.notif--disappear { animation: notificationPop 0.2s ease-in-out reverse; }
 
 @keyframes gridCellBounce {
     from { bottom: 0;}
@@ -202,4 +197,9 @@ a {
     40% { top: -40px; }
     70% { top: 10px; }
     to { top: 0; }
+}
+
+@keyframes notificationPop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
 }

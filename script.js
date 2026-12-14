@@ -52,25 +52,29 @@ function correctGuess(guess) {
   let remainingLetters = Array.from(currentWord);
   let letterStates = Array(GUESS_LENGTH).fill(LETTER_STATE.NONE);
 
+  // Check for greens first
   for (let i = 0; i < GUESS_LENGTH; i++) {
-    if (!remainingLetters.includes(guess[i])) {
-      letterStates[i] = LETTER_STATE.NONE;
-      continue;
-    } else {
-      if (guess[i] === currentWord[i]) {
-        letterStates[i] = LETTER_STATE.CORRECT;
-      } else if (remainingLetters.includes(guess[i])) {
-        letterStates[i] = LETTER_STATE.CONTAINS;
-      }
-
+    if (guess[i] == currentWord[i]) {
+      letterStates[i] = LETTER_STATE.CORRECT;
       remainingLetters.splice(remainingLetters.indexOf(guess[i]), 1);
     }
+  }
+
+  // Then check for yellows and none-s in the remainder
+  for (let i = 0; i < GUESS_LENGTH; i++) {
+    if (remainingLetters.includes(guess[i])) {
+      letterStates[i] = LETTER_STATE.CONTAINS;
+    } else if (guess[i] != currentWord[i]) {
+      letterStates[i] = LETTER_STATE.NONE;
+    }
+
+    remainingLetters.splice(remainingLetters.indexOf(guess[i]), 1);
   }
 
   return letterStates;
 }
 
-/// TODO: Flip the letters
+/// Flip the letters
 function flipGuess(letterStates) {
   for (let i = 0; i < GUESS_LENGTH; i++) {
     const currentCell = document.getElementById(`${currentRowIndex}${i}`);
@@ -108,14 +112,18 @@ function playElementAnimation(animationClass, element) {
 function createNotification(notifDuration, notifMessage) {
   const notificationContainer = document.getElementById('notifs');
   const newNotif = document.createElement('div');
-  
+
   newNotif.classList.toggle('notif');
   newNotif.innerText = notifMessage;
 
-  notificationContainer.prepend(newNotif);
+  notificationContainer.append(newNotif);
+  playElementAnimation('notif--appear', newNotif);
 
   setTimeout(() => {
-    notificationContainer.removeChild(newNotif);
+    playElementAnimation('notif--disappear', newNotif);
+    newNotif.addEventListener('animationend', () => {
+      notificationContainer.removeChild(newNotif);
+    });
   }, notifDuration);
 }
 
