@@ -105,8 +105,18 @@ function playElementAnimation(animationClass, element) {
   });
 }
 
-function createNotification() {
+function createNotification(notifDuration, notifMessage) {
   const notificationContainer = document.getElementById('notifs');
+  const newNotif = document.createElement('div');
+  
+  newNotif.classList.toggle('notif');
+  newNotif.innerText = notifMessage;
+
+  notificationContainer.prepend(newNotif);
+
+  setTimeout(() => {
+    notificationContainer.removeChild(newNotif);
+  }, notifDuration);
 }
 
 function keypressEventHandler(event) {
@@ -115,6 +125,7 @@ function keypressEventHandler(event) {
     case "Enter":
       if (!isGuessValid(guessBuffer)) return;
       console.log(`@@@ entered guess ${guessBuffer}`);
+      createNotification(3000, "enter press press");
 
       playElementAnimation(
         "title-dot--bounce",
