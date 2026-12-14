@@ -169,8 +169,8 @@ a {
 .cell--type { animation: gridCellBounce 0.2s ease-in; }
 .cell--delete { animation: gridCellFall 0.1s ease-in-out; }
 .title-dot--bounce { animation: titleDotBounce 0.2s ease-in-out; }
-.notif--appear { animation: notificationPop 0.2s ease-in-out; }
-.notif--disappear { animation: notificationPop 0.2s ease-in-out reverse; }
+.notif--appear { animation: notificationPop 0.1s ease-out; }
+.notif--disappear { animation: notificationPop 0.1s ease-out reverse; }
 
 @keyframes gridCellBounce {
     from { bottom: 0;}

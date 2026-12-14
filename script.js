@@ -26,6 +26,8 @@ const LETTER_STATE = Object.freeze({
   NONE: "cell--none",
 });
 
+const NOTIF_DURATION = 3000; // 2s
+
 /// (TEMP) The current "secret" word. Will be randomized later.
 const currentWord = WORD_BANK[5];
 
@@ -37,10 +39,7 @@ let guessBuffer = "";
 let guessContainers = document.querySelectorAll(".grid__row");
 
 // Main
-addEventListener("keydown", (event) => {
-  if (currentRowIndex >= MAX_GUESSES) return;
-  keypressEventHandler(event);
-});
+addEventListener("keydown", keypressEventHandler);
 
 /// Validates the guess
 function isGuessValid(guess) {
@@ -109,7 +108,7 @@ function playElementAnimation(animationClass, element) {
   });
 }
 
-function createNotification(notifDuration, notifMessage) {
+function createNotification(notifMessage) {
   const notificationContainer = document.getElementById('notifs');
   const newNotif = document.createElement('div');
 
@@ -124,24 +123,33 @@ function createNotification(notifDuration, notifMessage) {
     newNotif.addEventListener('animationend', () => {
       notificationContainer.removeChild(newNotif);
     });
-  }, notifDuration);
+  }, NOTIF_DURATION);
 }
 
 function keypressEventHandler(event) {
+  if (currentRowIndex >= MAX_GUESSES) return;
+  
   switch (event.key) {
+    
     // Submit text
     case "Enter":
-      if (!isGuessValid(guessBuffer)) return;
-      console.log(`@@@ entered guess ${guessBuffer}`);
-      createNotification(3000, "enter press press");
-
+      if (!isGuessValid(guessBuffer)) {
+        return;
+      };
+    
       playElementAnimation(
         "title-dot--bounce",
         document.querySelector(".title-dot"),
       );
 
       const letterStates = correctGuess(guessBuffer);
-      flipGuess(letterStates);
+      flipGuess(letterStates); // TODO: write flipGuess
+
+      if (guessBuffer === currentWord) {
+        createNotification('amazing!');
+        removeEventListener('keydown', keypressEventHandler);
+        return;
+      }
 
       currentRowIndex++;
       activeCursorIndex = 0;
