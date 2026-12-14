@@ -149,6 +149,10 @@ function keypressEventHandler(event) {
         createNotification('amazing!');
         removeEventListener('keydown', keypressEventHandler);
         return;
+      } else if (currentRowIndex === MAX_GUESSES - 1) {
+        createNotification(`unfortunate.. the word was \"${currentWord}\"`);
+        removeEventListener('keydown', keypressEventHandler);
+        return;
       }
 
       currentRowIndex++;
