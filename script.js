@@ -132,7 +132,7 @@ function createNotification(notifMessage) {
 async function keypressEventHandler(event) {
   if (currentRowIndex >= MAX_GUESSES) return;
 
-  const solutionWord = (await solutionData).answer;
+  const solutionWord = (await solutionData).answer.toLowerCase();
   
   switch (event.key) {
     // Submit text
