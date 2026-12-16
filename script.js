@@ -1,26 +1,8 @@
 const SOLUTION_API = "https://wordlehintstoday.org/api/v1/wordle/answers/latest";
+const WORD_BANK_API = "https://raw.githubusercontent.com/tabatkins/wordle-list/main/words";
 const MAX_GUESSES = 6;
 const GUESS_LENGTH = 5;
 const VALID_LETTERS_INPUT_KEYS = /[a-z]/i;
-
-const WORD_BANK = [
-  "wodol",
-  "crane",
-  "rogue",
-  "audio",
-  "adieu",
-  "mrowr",
-  "slopp",
-  "woozy",
-  "wordl",
-  "qwert",
-  "dvork",
-  "qwerk",
-  "asdfg",
-  "tower",
-  "ooooo",
-  "globe"
-];
 
 const LETTER_STATE = Object.freeze({
   CORRECT: "cell--correct",
@@ -32,8 +14,18 @@ const NOTIF_DURATION = 3000; // 2s
 
 const solutionData = fetch(SOLUTION_API)
   .then((response) => response.json())
-  .then((data) => data)
-  .catch((err) => console.error(err));
+  .catch((err) => {
+    console.error(err);
+    createNotification("an unexpected error has occurred, please reload the page and try again.");
+  });
+
+const wordBank = fetch(WORD_BANK_API)
+  .then((response) => response.text())
+  .then((text) => text.split('\n'))
+  .catch((err) => {
+    console.error(err);
+    createNotification("an unexpected error has occurred, please reload the page and try again.");
+  });
 
 let currentRowIndex = 0;
 let activeCursorIndex = 0;
@@ -43,8 +35,8 @@ let guessBuffer = "";
 let guessContainers = document.querySelectorAll(".grid__row");
 
 /// Validates the guess
-function isGuessValid(guess) {
-  return WORD_BANK.includes(guess.toLowerCase());
+async function isGuessValid(guess) {
+  return (await wordBank).includes(guess.toLowerCase());
 }
 
 /// Returns an array of 5 letter states for the provided guess based on the current word.
@@ -137,7 +129,7 @@ async function keypressEventHandler(event) {
   switch (event.key) {
     // Submit text
     case "Enter":
-      if (!isGuessValid(guessBuffer)) {
+      if (!(await isGuessValid(guessBuffer))) {
         return;
       }
 
