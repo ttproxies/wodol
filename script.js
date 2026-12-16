@@ -1,3 +1,4 @@
+const SOLUTION_API = "https://wordlehintstoday.org/api/v1/wordle/answers/latest";
 const MAX_GUESSES = 6;
 const GUESS_LENGTH = 5;
 const VALID_LETTERS_INPUT_KEYS = /[a-z]/i;
@@ -18,6 +19,7 @@ const WORD_BANK = [
   "asdfg",
   "tower",
   "ooooo",
+  "globe"
 ];
 
 const LETTER_STATE = Object.freeze({
@@ -28,8 +30,10 @@ const LETTER_STATE = Object.freeze({
 
 const NOTIF_DURATION = 3000; // 2s
 
-/// (TEMP) The current "secret" word. Will be randomized later.
-const currentWord = WORD_BANK[5];
+const solutionData = fetch(SOLUTION_API)
+  .then((response) => response.json())
+  .then((data) => data)
+  .catch((err) => console.error(err));
 
 let currentRowIndex = 0;
 let activeCursorIndex = 0;
@@ -38,22 +42,21 @@ let activeCursorIndex = 0;
 let guessBuffer = "";
 let guessContainers = document.querySelectorAll(".grid__row");
 
-// Main
-addEventListener("keydown", keypressEventHandler);
-
 /// Validates the guess
 function isGuessValid(guess) {
   return WORD_BANK.includes(guess.toLowerCase());
 }
 
 /// Returns an array of 5 letter states for the provided guess based on the current word.
-function correctGuess(guess) {
-  let remainingLetters = Array.from(currentWord);
+async function correctGuess(guess) {
+  const solutionWord = (await solutionData).answer.toLowerCase();
+  
+  let remainingLetters = Array.from(solutionWord);
   let letterStates = Array(GUESS_LENGTH).fill(LETTER_STATE.NONE);
 
   // Check for greens first
   for (let i = 0; i < GUESS_LENGTH; i++) {
-    if (guess[i] == currentWord[i]) {
+    if (guess[i] == solutionWord[i]) {
       letterStates[i] = LETTER_STATE.CORRECT;
       remainingLetters.splice(remainingLetters.indexOf(guess[i]), 1);
     }
@@ -63,7 +66,7 @@ function correctGuess(guess) {
   for (let i = 0; i < GUESS_LENGTH; i++) {
     if (remainingLetters.includes(guess[i])) {
       letterStates[i] = LETTER_STATE.CONTAINS;
-    } else if (guess[i] != currentWord[i]) {
+    } else if (guess[i] != solutionWord[i]) {
       letterStates[i] = LETTER_STATE.NONE;
     }
 
@@ -109,49 +112,51 @@ function playElementAnimation(animationClass, element) {
 }
 
 function createNotification(notifMessage) {
-  const notificationContainer = document.getElementById('notifs');
-  const newNotif = document.createElement('div');
+  const notificationContainer = document.getElementById("notifs");
+  const newNotif = document.createElement("div");
 
-  newNotif.classList.toggle('notif');
+  newNotif.classList.toggle("notif");
   newNotif.innerText = notifMessage;
 
   notificationContainer.append(newNotif);
-  playElementAnimation('notif--appear', newNotif);
+  playElementAnimation("notif--appear", newNotif);
 
   setTimeout(() => {
-    playElementAnimation('notif--disappear', newNotif);
-    newNotif.addEventListener('animationend', () => {
+    playElementAnimation("notif--disappear", newNotif);
+    newNotif.addEventListener("animationend", () => {
       notificationContainer.removeChild(newNotif);
     });
   }, NOTIF_DURATION);
 }
 
-function keypressEventHandler(event) {
+async function keypressEventHandler(event) {
   if (currentRowIndex >= MAX_GUESSES) return;
+
+  const solutionWord = (await solutionData).answer;
   
   switch (event.key) {
-    
     // Submit text
     case "Enter":
       if (!isGuessValid(guessBuffer)) {
         return;
-      };
-    
+      }
+
       playElementAnimation(
         "title-dot--bounce",
         document.querySelector(".title-dot"),
       );
 
-      const letterStates = correctGuess(guessBuffer);
+      const letterStates = await correctGuess(guessBuffer);
       flipGuess(letterStates); // TODO: write flipGuess
+      console.log(letterStates);
 
-      if (guessBuffer === currentWord) {
-        createNotification('amazing!');
-        removeEventListener('keydown', keypressEventHandler);
+      if (guessBuffer === solutionWord) {
+        createNotification("amazing!");
+        removeEventListener("keydown", keypressEventHandler);
         return;
       } else if (currentRowIndex === MAX_GUESSES - 1) {
-        createNotification(`unfortunate.. the word was \"${currentWord}\"`);
-        removeEventListener('keydown', keypressEventHandler);
+        createNotification(`unfortunate.. the word was \"${solutionWord}\"`);
+        removeEventListener("keydown", keypressEventHandler);
         return;
       }
 
@@ -185,3 +190,5 @@ function keypressEventHandler(event) {
       }
   }
 }
+
+addEventListener("keydown", keypressEventHandler);
