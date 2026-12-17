@@ -10,8 +10,7 @@ const LETTER_STATE = Object.freeze({
   NONE: "cell--none",
 });
 
-const NOTIF_DURATION = 3000; // 2s
-
+const NOTIF_DURATION = 3000; // 3s
 const solutionData = fetch(SOLUTION_API)
   .then((response) => response.json())
   .catch((err) => {
@@ -42,7 +41,7 @@ async function isGuessValid(guess) {
 /// Returns an array of 5 letter states for the provided guess based on the current word.
 async function correctGuess(guess) {
   const solutionWord = (await solutionData).answer.toLowerCase();
-  
+
   let remainingLetters = Array.from(solutionWord);
   let letterStates = Array(GUESS_LENGTH).fill(LETTER_STATE.NONE);
 
@@ -50,19 +49,23 @@ async function correctGuess(guess) {
   for (let i = 0; i < GUESS_LENGTH; i++) {
     if (guess[i] == solutionWord[i]) {
       letterStates[i] = LETTER_STATE.CORRECT;
+      console.log(`@@@ correczt, splicing: guess i = ${guess[i]}, solution word i = ${solutionWord[i  ]}`);
       remainingLetters.splice(remainingLetters.indexOf(guess[i]), 1);
     }
   }
 
   // Then check for yellows and none-s in the remainder
   for (let i = 0; i < GUESS_LENGTH; i++) {
+    console.log(guess[i], remainingLetters)
     if (remainingLetters.includes(guess[i])) {
       letterStates[i] = LETTER_STATE.CONTAINS;
+      console.log("=^-^= containings");
+      remainingLetters.splice(remainingLetters.indexOf(guess[i]), 1);
+
     } else if (guess[i] != solutionWord[i]) {
       letterStates[i] = LETTER_STATE.NONE;
+      console.log("containingsn't")
     }
-
-    remainingLetters.splice(remainingLetters.indexOf(guess[i]), 1);
   }
 
   return letterStates;
@@ -125,7 +128,7 @@ async function keypressEventHandler(event) {
   if (currentRowIndex >= MAX_GUESSES) return;
 
   const solutionWord = (await solutionData).answer.toLowerCase();
-  
+
   switch (event.key) {
     // Submit text
     case "Enter":
@@ -143,7 +146,7 @@ async function keypressEventHandler(event) {
       console.log(letterStates);
 
       if (guessBuffer === solutionWord) {
-        createNotification("amazing!");
+        createNotification("amazing !!!");
         removeEventListener("keydown", keypressEventHandler);
         return;
       } else if (currentRowIndex === MAX_GUESSES - 1) {
