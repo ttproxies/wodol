@@ -1,5 +1,7 @@
-const SOLUTION_API = "https://wordlehints.co.uk/wp-json/wordlehint/v1/answers/latest";
-const WORD_BANK_API = "https://raw.githubusercontent.com/tabatkins/wordle-list/main/words";
+const SOLUTION_API =
+  "https://wordlehints.co.uk/wp-json/wordlehint/v1/answers/latest"; // Thanks
+const WORD_BANK_API =
+  "https://raw.githubusercontent.com/tabatkins/wordle-list/main/words"; // Thanks
 const MAX_GUESSES = 6;
 const GUESS_LENGTH = 5;
 const VALID_LETTERS_INPUT_KEYS = /[a-z]/i;
@@ -15,16 +17,31 @@ const solutionData = fetch(SOLUTION_API)
   .then((response) => response.json())
   .catch((err) => {
     console.error(err);
-    createNotification("an unexpected error has occurred, please reload the page and try again.");
+    createNotification(
+      "an unexpected error has occurred, please reload the page and try again.",
+    );
   });
 
-const wordBank = fetch(WORD_BANK_API)
-  .then((response) => response.text())
-  .then((text) => text.split('\n'))
-  .catch((err) => {
-    console.error(err);
-    createNotification("an unexpected error has occurred, please reload the page and try again.");
-  });
+if (!localStorage.getItem("word_bank")) {
+  localStorage.setItem(
+    "word_bank",
+    fetch(WORD_BANK_API)
+      .then((response) => response.text())
+      .then((text) => {
+        localStorage.setItem("word_bank", text.split("\n"));
+        console.log("word_bank has been loaded into localStorage");
+        return text.split("\n");
+      })
+      .catch((err) => {
+        console.error(err);
+        createNotification(
+          "an unexpected error has occurred, please reload the page and try again.",
+        );
+      }),
+  );
+} else { console.log("word bank already in localStorage: " + localStorage.getItem("word_bank")) }
+
+const wordBank = localStorage.getItem("word_bank");
 
 let currentRowIndex = 0;
 let activeCursorIndex = 0;
@@ -49,22 +66,23 @@ async function correctGuess(guess) {
   for (let i = 0; i < GUESS_LENGTH; i++) {
     if (guess[i] == solutionWord[i]) {
       letterStates[i] = LETTER_STATE.CORRECT;
-      console.log(`@@@ correczt, splicing: guess i = ${guess[i]}, solution word i = ${solutionWord[i  ]}`);
+      console.log(
+        `@@@ correczt, splicing: guess i = ${guess[i]}, solution word i = ${solutionWord[i]}`,
+      );
       remainingLetters.splice(remainingLetters.indexOf(guess[i]), 1);
     }
   }
 
   // Then check for yellows and none-s in the remainder
   for (let i = 0; i < GUESS_LENGTH; i++) {
-    console.log(guess[i], remainingLetters)
+    console.log(guess[i], remainingLetters);
     if (remainingLetters.includes(guess[i])) {
       letterStates[i] = LETTER_STATE.CONTAINS;
-      console.log("=^-^= containings");
+      console.log("=^w^= containings");
       remainingLetters.splice(remainingLetters.indexOf(guess[i]), 1);
-
     } else if (guess[i] != solutionWord[i]) {
       letterStates[i] = LETTER_STATE.NONE;
-      console.log("containingsn't")
+      console.log("containingsn't");
     }
   }
 
