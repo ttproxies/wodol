@@ -186,4 +186,8 @@ async function keypressEventHandler(event) {
   }
 }
 
+function toggleTheme() {
+  document.body.classList.toggle("dark-theme");
+}
+
 addEventListener("keydown", keypressEventHandler);
