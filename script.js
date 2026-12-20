@@ -1,4 +1,4 @@
-const SOLUTION_API = "https://wordlehintstoday.org/api/v1/wordle/answers/latest";
+const SOLUTION_API = "https://wordlehints.co.uk/wp-json/wordlehint/v1/answers/latest";
 const WORD_BANK_API = "https://raw.githubusercontent.com/tabatkins/wordle-list/main/words";
 const MAX_GUESSES = 6;
 const GUESS_LENGTH = 5;
