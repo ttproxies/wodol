@@ -39,7 +39,7 @@ if (!localStorage.getItem("word_bank")) {
         );
       }),
   );
-} else { console.log("word bank already in localStorage: " + localStorage.getItem("word_bank")) }
+} else { console.log("word bank already in localStorage") }
 
 const wordBank = localStorage.getItem("word_bank");
 
