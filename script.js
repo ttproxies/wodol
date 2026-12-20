@@ -187,6 +187,11 @@ async function keypressEventHandler(event) {
 }
 
 function toggleTheme() {
+  var tmp = document.createElement("button");
+  document.body.appendChild(tmp);
+  tmp.focus();
+  document.body.removeChild(tmp);
+
   document.body.classList.toggle("dark-theme");
 }
 
