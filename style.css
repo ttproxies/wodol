@@ -172,6 +172,8 @@ a {
 .notif--appear { animation: notificationPop 0.1s ease-out; }
 .notif--disappear { animation: notificationPop 0.1s ease-out reverse; }
 
+.row--shake { animation: gridShakeRow 0.2s ease-in-out; }
+
 @keyframes gridCellBounce {
     from { bottom: 0;}
     30% { bottom: 12px; }
@@ -187,8 +189,8 @@ a {
 
 @keyframes gridShakeRow {
     from { margin-inline-start: 0; }
-    33% { margin-inline-start: -20px; }
-    66% { margin-inline-start: 20px; }
+    25% { margin-inline-start: -24px; }
+    66% { margin-inline-start: 38px; }
     to { margin-inline-start: 0; }
 }
 
